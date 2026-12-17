@@ -2,7 +2,28 @@
 // process and its windows, so a key is recognized before anything is sent.
 // “connection” is the id used in preferences. Live models hear you directly.
 const terra = "Sees your screen well, and answers quickly.";
+// AI/ML API comes first among the key services: its key carries no prefix to
+// recognize, so the list is how people find it. Opensky’s own options
+// (ChatGPT, this computer, your server) have their own buttons in setup.
 const services = [
+  {
+    name: "AI/ML API",
+    keyPage: "aimlapi",
+    models: [
+      {
+        connection: "aimlapi",
+        id: "anthropic/claude-haiku-5.5",
+        name: "Claude Haiku 5.5",
+        detail: terra,
+      },
+      {
+        connection: "aimlapi",
+        id: "google/gemini-4-neon",
+        name: "Gemini 4 Neon",
+        detail: "Google’s quick model.",
+      },
+    ],
+  },
   {
     name: "OpenAI",
     key: /^sk-(?:proj|svcacct|admin)-/,
@@ -135,24 +156,6 @@ const services = [
         id: "anthropic/claude-haiku-5.5",
         name: "Claude Haiku 5.5",
         detail: terra,
-      },
-    ],
-  },
-  {
-    name: "AI/ML API",
-    keyPage: "aimlapi",
-    models: [
-      {
-        connection: "aimlapi",
-        id: "anthropic/claude-haiku-5.5",
-        name: "Claude Haiku 5.5",
-        detail: terra,
-      },
-      {
-        connection: "aimlapi",
-        id: "google/gemini-4-neon",
-        name: "Gemini 4 Neon",
-        detail: "Google’s quick model.",
       },
     ],
   },

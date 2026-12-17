@@ -176,3 +176,10 @@ test("an AI/ML API screen request streams to api.aimlapi.com with its bearer key
   assert.deepEqual(replies, ["A browser window"]);
   assert.deepEqual(urls, [base + "/chat/completions"]);
 });
+
+test("AI/ML API is listed first among the key services", () => {
+  assert.equal(ai.services[0].name, "AI/ML API");
+  // Moving it up changes nothing for keys that other services recognize.
+  assert.equal(ai.recognize("sk-or-v1-synthetic").service, "OpenRouter");
+  assert.equal(ai.recognize("sk-proj-synthetic").service, "OpenAI");
+});
